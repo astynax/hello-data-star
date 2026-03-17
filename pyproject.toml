@@ -1,0 +1,21 @@
+[project]
+name = "hello-data-star"
+version = "0.1.0"
+description = "A sandbox for playing with the data-star library"
+requires-python = ">=3.14"
+dependencies = [
+    "datastar-py>=0.8.0",
+    "htpy>=25.12.0",
+    "quart>=0.20.0",
+]
+
+[tool.pyrefly]
+
+[tool.poe.tasks]
+run = "uv run quart --app app:app run --port 8000 --reload"
+lint = "ruff check"
+fix = "ruff check --fix --select I,Q"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D211","D213","TD","FIX"]
