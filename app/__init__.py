@@ -1,4 +1,4 @@
-"""A simple example of Quart Web-app with data-star powered UI."""
+"""A simple example of the Quart Web-app with data-star powered UI."""
 
 import asyncio
 from typing import Any

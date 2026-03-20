@@ -16,11 +16,13 @@ run = "uv run quart --app app:app run --port 8000 --reload"
 rfix = "ruff check --fix --select I,Q"
 ruff = "ruff check"
 pyrefly = "pyrefly check"
-check = [
-    { ref = "ruff" },
-    { ref = "pyrefly" }
-]
+pre = "uv run prek run"
 
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = ["D211","D213","TD","FIX"]
+
+[dependency-groups]
+dev = [
+    "prek>=0.3.6",
+]
