@@ -13,8 +13,13 @@ dependencies = [
 
 [tool.poe.tasks]
 run = "uv run quart --app app:app run --port 8000 --reload"
-lint = "ruff check"
-fix = "ruff check --fix --select I,Q"
+rfix = "ruff check --fix --select I,Q"
+ruff = "ruff check"
+pyrefly = "pyrefly check"
+check = [
+    { ref = "ruff" },
+    { ref = "pyrefly" }
+]
 
 [tool.ruff.lint]
 select = ["ALL"]
